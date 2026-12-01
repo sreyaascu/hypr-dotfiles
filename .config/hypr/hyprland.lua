@@ -354,3 +354,17 @@ hl.window_rule({
 })
 
 hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+
+-- Floating Cava Audio Visualizer
+hl.window_rule({
+    name         = "cava-visualizer",
+    match        = { class = "^(cava-vis)$" },
+    float        = true,
+    rounding     = 14,
+    border_size  = 1,
+    border_color = colors.inactive,
+    size         = "700 130",
+    move         = "610 940",
+})
+
+hl.bind("SUPER + A", hl.dsp.exec_cmd("/home/sreyaas/.local/bin/toggle-cava.sh"))

@@ -48,3 +48,17 @@ output_path = "~/.config/hypr/hyprlock.conf"
 input_path = "~/.config/matugen/templates/swaync.css"
 output_path = "~/.config/swaync/style.css"
 post_hook = "swaync-client -rs"
+
+[templates.btop]
+input_path = "~/.config/matugen/templates/btop.theme"
+output_path = "~/.config/btop/themes/matugen.theme"
+post_hook = "pkill -USR2 btop || true"
+
+[templates.fastfetch]
+input_path = "~/.config/matugen/templates/fastfetch.jsonc"
+output_path = "~/.config/fastfetch/config.jsonc"
+
+[templates.cava]
+input_path = "~/.config/matugen/templates/cava.config"
+output_path = "~/.config/cava/config"
+post_hook = "pkill -USR1 cava || true"

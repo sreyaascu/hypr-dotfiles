@@ -62,7 +62,7 @@
       "actions": [
         {
           "label": "",
-          "command": "alacritty -e nmtui"
+          "command": "swaync-client -cp && ~/.local/bin/wifi-menu.sh"
         },
         {
           "label": "",
