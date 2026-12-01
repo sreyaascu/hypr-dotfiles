@@ -1,0 +1,87 @@
+@theme "/dev/null"
+
+configuration {
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+* {
+    bg:          {{colors.surface.default.rgba | set_alpha: 0.75}};
+    bg-input:    {{colors.surface_container_highest.default.rgba | set_alpha: 0.65}};
+    bg-selected: {{colors.primary.default.rgba | set_alpha: 0.85}};
+    fg:          {{colors.on_surface.default.hex}};
+    fg-dim:      {{colors.on_surface_variant.default.hex}};
+    accent:      {{colors.primary.default.hex}};
+
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    width:            900px;
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     {{colors.outline.default.rgba | set_alpha: 0.55}};
+    border-radius:    12px;
+    padding:          14px;
+}
+
+mainbox { spacing: 12px; }
+
+inputbar {
+    background-color: @bg-input;
+    border-radius:    8px;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt { text-color: @accent; }
+
+entry {
+    text-color:        @fg;
+    cursor-color:      @accent;
+    placeholder:       "Select wallpaper...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:         1;
+    columns:       4;
+    fixed-height:  true;
+    fixed-columns: true;
+    scrollbar:     false;
+    spacing:       10px;
+}
+
+element {
+    orientation:   vertical;
+    padding:       8px;
+    border-radius: 10px;
+    spacing:       8px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @bg-selected;
+    text-color:       {{colors.on_primary.default.hex}};
+}
+
+element-icon {
+    size:             180px;
+    horizontal-align: 0.5;
+    border-radius:    8px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    text-color:       inherit;
+}

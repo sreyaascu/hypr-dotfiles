@@ -1,0 +1,44 @@
+{
+  "layer": "top",
+  "position": "top",
+  "passthrough": false,
+  "margin-top": 5,
+  "margin-left": 5,
+  "margin-right": 5,
+
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["network", "bluetooth", "battery"],
+
+  "hyprland/workspaces": {
+    "all-outputs": true,
+    "format": "{name}",
+    "active-only": true
+  },
+
+  "clock": {
+    "format": "{:%a %d %b %H:%M}"
+  },
+
+  "network": {
+    "format-wifi": "  {essid}",
+    "on-click": "nm-connection-editor",
+    "format-ethernet": "󰈀  Ethernet",
+    "format-disconnected": "⚠ Disconnected",
+    "tooltip-format": "{ipaddr}"
+  },
+
+  "bluetooth": {
+    "format": " {status}",
+    "on-click": "bluetooth-manager",
+    "format-connected": " Connected",
+    "format-off": " Off"
+  },
+
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "on-click": "gnome-power-statistics",
+    "format-charging": " {capacity}%",
+    "format-icons": ["", "", "", "", ""]
+  }
+}

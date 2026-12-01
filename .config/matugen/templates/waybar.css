@@ -1,0 +1,60 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: {{colors.surface.default.rgba | set_alpha: 0.72}};
+    color: {{colors.on_surface.default.hex}};
+    border: 1px solid {{colors.outline.default.rgba | set_alpha: 0.55}};
+    border-radius: 10px;
+}
+
+.modules-left {
+    margin-left: 6px;
+}
+
+.modules-center,
+.modules-right {
+    background-color: {{colors.primary.default.rgba | set_alpha: 0.85}};
+    color: {{colors.on_primary.default.hex}};
+    border-radius: 8px;
+    margin: 3px 6px 3px 0px;
+    padding: 0px 4px;
+}
+
+.modules-center {
+    margin-right: 0px;
+}
+
+#workspaces, #window, #clock, #pulseaudio, #backlight,
+#network, #bluetooth, #battery, #cpu, #memory, #tray, #custom-power {
+    background: transparent;
+    color: inherit;
+    padding: 3px 10px;
+    margin: 0px;
+}
+
+#workspaces {
+    padding: 3px 4px;
+}
+
+#workspaces button {
+    color: {{colors.on_surface_variant.default.hex}};
+    padding: 2px 8px;
+    margin: 0px 2px;
+    border-radius: 7px;
+    background: transparent;
+}
+
+#workspaces button.active {
+    background-color: {{colors.primary.default.rgba | set_alpha: 0.85}};
+    color: {{colors.on_primary.default.hex}};
+}
+
+#workspaces button:hover {
+    background-color: {{colors.primary.default.rgba | set_alpha: 0.25}};
+    color: {{colors.on_surface.default.hex}};
+}
