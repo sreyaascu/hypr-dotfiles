@@ -1,6 +1,6 @@
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     min-height: 0;
 }
@@ -13,7 +13,7 @@ window#waybar {
 }
 
 .modules-left {
-    margin-left: 6px;
+    margin: 3px 0px 3px 6px;
 }
 
 .modules-center,
@@ -33,17 +33,17 @@ window#waybar {
 #network, #bluetooth, #battery, #cpu, #memory, #tray, #custom-power {
     background: transparent;
     color: inherit;
-    padding: 3px 10px;
+    padding: 0px 10px;
     margin: 0px;
 }
 
 #workspaces {
-    padding: 3px 4px;
+    padding: 0px 4px;
 }
 
 #workspaces button {
     color: {{colors.on_surface_variant.default.hex}};
-    padding: 2px 8px;
+    padding: 0px 8px;
     margin: 0px 2px;
     border-radius: 7px;
     background: transparent;

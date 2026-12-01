@@ -1,0 +1,207 @@
+@define-color base       {{colors.surface.default.hex}};
+@define-color card       {{colors.surface_container.default.hex}};
+@define-color card-hi    {{colors.surface_container_high.default.hex}};
+@define-color border-col {{colors.outline.default.hex}};
+@define-color accent     {{colors.primary.default.hex}};
+@define-color on-accent  {{colors.on_primary.default.hex}};
+@define-color fg         {{colors.on_surface.default.hex}};
+@define-color fg-dim     {{colors.on_surface_variant.default.hex}};
+@define-color err        {{colors.error.default.hex}};
+
+* {
+  font-family: "BlexMono Nerd Font", sans-serif;
+  font-size: 13px;
+}
+
+.control-center {
+  background-color: alpha(@base, 0.88);
+  border: 1px solid alpha(@accent, 0.45);
+  border-radius: 16px;
+  padding: 14px;
+  color: @fg;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list-placeholder {
+  color: @fg-dim;
+  opacity: 0.7;
+}
+
+.notification-row {
+  outline: none;
+  margin: 4px 0;
+}
+
+.notification {
+  background-color: alpha(@card, 0.92);
+  border: 1px solid alpha(@border-col, 0.45);
+  border-radius: 12px;
+  padding: 8px;
+  margin: 4px;
+  color: @fg;
+}
+
+.notification-content {
+  padding: 4px 6px;
+}
+
+.summary {
+  font-weight: bold;
+  color: @fg;
+}
+
+.body {
+  color: @fg-dim;
+}
+
+.time {
+  color: @fg-dim;
+  font-size: 11px;
+}
+
+.close-button {
+  background: transparent;
+  color: @fg-dim;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.close-button:hover {
+  background-color: @err;
+  color: @on-accent;
+}
+
+.widget-title {
+  margin: 2px 4px 10px 4px;
+  font-size: 15px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.widget-title > button {
+  background-color: alpha(@card-hi, 0.9);
+  color: @fg;
+  border: 1px solid alpha(@border-col, 0.4);
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+.widget-title > button:hover {
+  background-color: @accent;
+  color: @on-accent;
+}
+
+.widget-dnd {
+  margin: 4px;
+  padding: 8px 12px;
+  background-color: alpha(@card, 0.85);
+  border: 1px solid alpha(@border-col, 0.35);
+  border-radius: 12px;
+  color: @fg;
+}
+
+.widget-dnd > switch {
+  border-radius: 12px;
+  background-color: alpha(@base, 0.9);
+  border: 1px solid alpha(@border-col, 0.4);
+}
+
+.widget-dnd > switch:checked {
+  background-color: @accent;
+}
+
+.widget-volume,
+.widget-backlight {
+  margin: 4px;
+  padding: 8px 14px;
+  background-color: alpha(@card, 0.85);
+  border: 1px solid alpha(@border-col, 0.35);
+  border-radius: 12px;
+  color: @accent;
+  font-size: 15px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  min-height: 7px;
+  border-radius: 7px;
+  background-color: alpha(@base, 0.9);
+}
+
+.widget-volume scale highlight,
+.widget-backlight scale highlight {
+  border-radius: 7px;
+  background-color: @accent;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+  background-color: @fg;
+  border-radius: 50%;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.widget-mpris {
+  margin: 4px;
+  padding: 10px;
+  background-color: alpha(@card, 0.85);
+  border: 1px solid alpha(@border-col, 0.35);
+  border-radius: 12px;
+  color: @fg;
+}
+
+.widget-mpris-player {
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.widget-buttons-grid {
+  margin: 4px;
+  padding: 8px;
+  background-color: alpha(@card, 0.85);
+  border: 1px solid alpha(@border-col, 0.35);
+  border-radius: 12px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  margin: 4px;
+  padding: 10px 16px;
+  background-color: alpha(@card-hi, 0.9);
+  color: @fg;
+  border: 1px solid alpha(@border-col, 0.35);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background-color: @accent;
+  color: @on-accent;
+}
+
+/* Layout & Alignment Polish */
+.widget-title {
+  margin: 4px 6px 10px 8px;
+}
+
+.widget-title > label {
+  margin-left: 4px;
+}
+
+.widget-volume > box > label,
+.widget-backlight > box > label {
+  margin-right: 10px;
+}
+
+.widget-buttons-grid > flowbox {
+  padding: 0;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  margin: 4px 6px;
+  padding: 10px 22px;
+}

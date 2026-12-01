@@ -35,7 +35,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gnome-keyring-daemon --start --components=secret")
 
     -- Desktop experience applications
-    hl.exec_cmd("swaync")
+    hl.exec_cmd("swaync -c ~/.config/swaync/config.json -s ~/.config/swaync/style.css")
     hl.exec_cmd("swww-daemon")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("waybar")
@@ -99,24 +99,32 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 5,
+        rounding       = 12,
+        rounding_power = 4,
 
-        active_opacity   = 0.95,
-        inactive_opacity = 0.75,
+        active_opacity   = 0.96,
+        inactive_opacity = 0.88,
+        dim_inactive     = true,
+        dim_strength     = 0.08,
 
         shadow = {
             enabled      = true,
-            range        = 2,
-            render_power = 1,
-            color        = 0xee1a1a1a,
+            range        = 12,
+            render_power = 3,
+            color        = 0x66000000,
         },
 
         blur = {
-            enabled  = true,
-            size     = 6,
-            passes   = 2,
-            vibrancy = 0.1696,
+            enabled           = true,
+            size              = 7,
+            passes            = 3,
+            new_optimizations = true,
+            ignore_opacity    = true,
+            xray              = false,
+            noise             = 0.015,
+            contrast          = 0.95,
+            brightness        = 0.90,
+            vibrancy          = 0.22,
         },
     },
 
@@ -164,8 +172,9 @@ hl.curve("quick",          { type = "bezier", points = { { 0.15, 0 },    { 0.1, 
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.curve("overshot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.2,  bezier = "overshot",     style = "popin 86%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 2.6,  bezier = "easeOutQuint", style = "popin 88%" })
 hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
@@ -322,3 +331,26 @@ hl.window_rule({
 hl.bind("SUPER + W", hl.dsp.exec_cmd("~/.local/bin/wallpaper-picker.sh"))
 
 hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("~/.local/bin/power-menu.sh"))
+
+-- Frosted glass blur for Wayland layers (Rofi, Waybar, SwayNC)
+hl.layer_rule({
+    name        = "glass-layers",
+    match       = { namespace = "^(rofi|waybar|swaync-control-center|swaync-notification-window)$" },
+    blur        = true,
+    ignore_alpha = 0.25,
+})
+
+-- Keep browser & fullscreen media crisp at 100% opacity
+hl.window_rule({
+    name    = "brave-opaque",
+    match   = { class = "^(brave-browser|Brave-browser)$" },
+    opacity = "1.0 0.96",
+})
+
+hl.window_rule({
+    name    = "fullscreen-opaque",
+    match   = { fullscreen = true },
+    opacity = "1.0 1.0",
+})
+
+hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
