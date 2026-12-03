@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+trap '' HUP WINCH
 printf "\033[?25l\033[?1000h"
 trap 'printf "\033[?25h\033[?1000l"; exit 0' EXIT INT TERM
 
@@ -17,11 +18,11 @@ while true; do
     printf "\r\033[2K%*s\033[38;2;200;191;255m󰒮   \033[1;38;2;236;184;206m%s\033[22;38;2;200;191;255m   󰒭  \033[38;2;147;143;153m│  \033[38;2;230;225;233m%s\033[0m" \
         "$pad" "" "$icon" "$title"
 
-    if IFS= read -rsn1 -t 0.4 ch; then
+    if IFS= read -rsn1 -t 0.4 ch 2>/dev/null; then
         if [[ "$ch" == $'\033' ]]; then
-            IFS= read -rsn2 -t 0.05 seq || true
+            IFS= read -rsn2 -t 0.05 seq 2>/dev/null || true
             if [[ "$seq" == "[M" ]]; then
-                LC_ALL=C IFS= read -rsn3 -t 0.05 pkt || true
+                LC_ALL=C IFS= read -rsn3 -t 0.05 pkt 2>/dev/null || true
                 if [ "${#pkt}" -ge 3 ]; then
                     btn=$(( $(printf '%d' "'${pkt:0:1}") - 32 ))
                     x=$(( $(printf '%d' "'${pkt:1:1}") - 32 ))
