@@ -138,7 +138,6 @@ hl.config({
 
     master = {
         allow_small_split    = true,
-        special_scale_factor = 0.95,
         mfact                = 0.55,
         new_status           = "slave",
         new_on_top           = false,
@@ -357,14 +356,32 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
 -- Floating Cava Audio Visualizer
 hl.window_rule({
+    name         = "music-controller",
+    no_shadow    = true,
+    match        = { class = "^(music-ctrl)$" },
+    float        = true,
+    rounding     = 12,
+    border_size  = 1,
+    border_color = colors.inactive,
+    size         = "620 34",
+    move         = "650 895",
+})
+
+hl.window_rule({
     name         = "cava-visualizer",
+    no_shadow    = true,
     match        = { class = "^(cava-vis)$" },
     float        = true,
     rounding     = 14,
     border_size  = 1,
     border_color = colors.inactive,
-    size         = "700 130",
-    move         = "610 940",
+    size         = "620 125",
+    move         = "650 936",
 })
 
 hl.bind("SUPER + A", hl.dsp.exec_cmd("/home/sreyaas/.local/bin/toggle-cava.sh"))
+
+hl.workspace_rule({
+    workspace = "special:magic",
+    gaps_out  = 40,
+})
