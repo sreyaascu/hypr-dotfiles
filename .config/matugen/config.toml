@@ -62,3 +62,13 @@ output_path = "~/.config/fastfetch/config.jsonc"
 input_path = "~/.config/matugen/templates/cava.config"
 output_path = "~/.config/cava/config"
 post_hook = "pkill -USR1 cava || true"
+
+[templates.music_hud]
+input_path = "~/.config/matugen/templates/music-hud.sh"
+output_path = "~/.local/bin/music-hud.sh"
+post_hook = "chmod +x ~/.local/bin/music-hud.sh"
+
+[templates.music_waybar]
+input_path = "~/.config/matugen/templates/music-waybar.css"
+output_path = "~/.config/waybar/music.css"
+post_hook = "pkill -USR2 -f 'waybar.*music.jsonc' || true"

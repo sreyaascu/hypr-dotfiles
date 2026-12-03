@@ -385,3 +385,5 @@ hl.workspace_rule({
     workspace = "special:magic",
     gaps_out  = 40,
 })
+
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
