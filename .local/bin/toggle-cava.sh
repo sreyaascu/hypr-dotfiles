@@ -15,14 +15,14 @@ else
       -o window.opacity=0.72 \
       -o font.size=9 \
       -o window.padding.x=12 \
-      -o window.padding.y=3 -o font.offset.y=2 \
+      -o window.padding.y=2 -o font.offset.y=2 \
       -e /home/sreyaas/.local/bin/music-hud.sh &
 
     alacritty --class cava-vis \
       -o window.opacity=0.72 \
       -o font.size=4 \
       -o window.padding.x=10 \
-      -o window.padding.y=3 -o font.offset.y=2 \
+      -o window.padding.y=2 -o font.offset.y=2 \
       -e cava &
 
     /home/sreyaas/.local/bin/music-hud-sync.py &
