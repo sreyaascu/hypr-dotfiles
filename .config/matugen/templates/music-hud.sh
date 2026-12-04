@@ -21,9 +21,9 @@ render() {
     COLS=$(tput cols 2>/dev/null || echo 74)
     STATUS=$(playerctl status 2>/dev/null)
     if [ "$STATUS" = "Playing" ]; then
-        ICON="󰏤"
-    elif [ "$STATUS" = "Paused" ]; then
         ICON="󰐊"
+    elif [ "$STATUS" = "Paused" ]; then
+        ICON="󰏤"
     else
         PLAIN="󰎇  Nothing playing"
         PAD_LEFT=$(( (COLS - ${#PLAIN}) / 2 ))
