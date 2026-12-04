@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-WALL_DIR="$HOME/Pictures"
+WALL_DIR="$HOME/Pictures/Wallpapers"
 
 CHOICE=$(find "$WALL_DIR" -maxdepth 2 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) | sort | while IFS= read -r img; do
     printf "%s\x00icon\x1f%s\n" "$(basename "$img")" "$img"
