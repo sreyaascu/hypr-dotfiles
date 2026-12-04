@@ -28,14 +28,14 @@ render() {
         PLAIN="󰎇  Nothing playing"
         PAD_LEFT=$(( (COLS - ${#PLAIN}) / 2 ))
         [ "$PAD_LEFT" -lt 0 ] && PAD_LEFT=0
-        printf "\r\e[2K%*s%s%s%s" "$PAD_LEFT" "" "$MUT" "$PLAIN" "$RST"
+        printf "\e[H\e[2J%*s%s%s%s" "$PAD_LEFT" "" "$MUT" "$PLAIN" "$RST"
         return
     fi
 
     TITLE=$(playerctl metadata xesam:title 2>/dev/null)
     ARTIST=$(playerctl metadata xesam:artist 2>/dev/null)
 
-    MAX_META=$(( COLS - 22 ))
+    MAX_META=$(( COLS - 26 ))
     [ "$MAX_META" -lt 16 ] && MAX_META=16
 
     if [ -n "$ARTIST" ] && [[ "$TITLE" != *"$ARTIST"* ]]; then
@@ -49,7 +49,7 @@ render() {
     PAD_LEFT=$(( (COLS - VIS_LEN) / 2 ))
     [ "$PAD_LEFT" -lt 0 ] && PAD_LEFT=0
 
-    printf "\r\e[2K%*s%s󰒮   %s%s%s   󰒭   %s│   %s%s%s" \
+    printf "\e[H\e[2J%*s%s󰒮   %s%s%s   󰒭   %s│   %s%s%s" \
         "$PAD_LEFT" "" "$PRI" "$TER" "$ICON" "$PRI" "$MUT" "$TXT" "$META" "$RST"
 }
 
