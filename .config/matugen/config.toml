@@ -43,7 +43,6 @@ output_path = "~/.config/rofi/power.rasi"
 [templates.hyprlock]
 input_path = "~/.config/matugen/templates/hyprlock.conf"
 output_path = "~/.config/hypr/hyprlock.conf"
-post_hook = "sudo -n cp '{{image}}' /usr/share/sddm/themes/sddm-astronaut-theme/Backgrounds/current_wp.jpg"
 
 [templates.swaync]
 input_path = "~/.config/matugen/templates/swaync.css"
