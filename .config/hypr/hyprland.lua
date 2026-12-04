@@ -363,8 +363,8 @@ hl.window_rule({
     rounding     = 12,
     border_size  = 1,
     border_color = colors.inactive,
-    size         = "620 34",
-    move         = "650 895",
+    size         = "620 44",
+    move         = "650 885",
 })
 
 hl.window_rule({

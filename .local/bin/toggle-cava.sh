@@ -15,7 +15,7 @@ else
       -o window.opacity=0.72 \
       -o font.size=10 \
       -o window.padding.x=12 \
-      -o window.padding.y=9 \
+      -o window.padding.y=6 \
       -e /home/sreyaas/.local/bin/music-hud.sh &
 
     alacritty --class cava-vis \
