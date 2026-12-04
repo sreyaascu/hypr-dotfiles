@@ -61,14 +61,14 @@ while True:
     ctrl_moved = (mx, my, mws) != last_ctrl
 
     if cava_moved and not ctrl_moved:
-        tx, ty, tws = cx, cy - 51, cws
+        tx, ty, tws = cx, cy - 47, cws
         if mws != tws:
             move_ws(ctrl["address"], tws)
         move_win(ctrl["address"], tx, ty)
         last_cava = (cx, cy, cws)
         last_ctrl = (tx, ty, tws)
     elif ctrl_moved and not cava_moved:
-        tx, ty, tws = mx, my + 51, mws
+        tx, ty, tws = mx, my + 47, mws
         if cws != tws:
             move_ws(cava["address"], tws)
         move_win(cava["address"], tx, ty)
