@@ -107,3 +107,6 @@ swww img "$SELECTED" \
     --transition-duration 0.7
 
 matugen image "$SELECTED" -m dark -t "$SCHEME" --source-color-index "$COLOR_IDX" > /tmp/wallpaper-picker.log 2>&1
+
+mkdir -p "$HOME/.cache"
+printf "%s\n" "$SELECTED" > "$HOME/.cache/last_wallpaper"
