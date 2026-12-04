@@ -379,7 +379,7 @@ hl.window_rule({
     move         = "650 936",
 })
 
-hl.bind("SUPER + A", hl.dsp.exec_cmd("/home/sreyaas/.local/bin/toggle-cava.sh"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("/home/sreyaas/.local/bin/hud-launcher.sh"))
 
 hl.workspace_rule({
     workspace = "special:magic",

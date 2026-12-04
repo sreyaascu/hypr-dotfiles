@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 
-PRI=$'\e[38;2;195;193;255m'
-TER=$'\e[38;2;234;185;210m'
+PRI=$'\e[38;2;197;192;255m'
+TER=$'\e[38;2;235;184;208m'
 TXT=$'\e[38;2;229;225;233m'
-MUT=$'\e[38;2;146;143;154m'
+MUT=$'\e[38;2;146;143;153m'
 RST=$'\e[0m'
+
+PAD_LEFT=0
 
 cleanup() {
     printf '\e[?25h\e[?1000l\e[?1006l'
@@ -16,27 +18,39 @@ printf '\e[?25l\e[?1000h\e[?1006h'
 stty -echo -icanon time 0 min 0 2>/dev/null || true
 
 render() {
+    COLS=$(tput cols 2>/dev/null || echo 74)
     STATUS=$(playerctl status 2>/dev/null)
     if [ "$STATUS" = "Playing" ]; then
-        ICON="󰏤"
-    elif [ "$STATUS" = "Paused" ]; then
         ICON="󰐊"
+    elif [ "$STATUS" = "Paused" ]; then
+        ICON="󰏤"
     else
-        printf "\r\e[2K%s󰎇  Nothing playing%s" "$MUT" "$RST"
+        PLAIN="󰎇  Nothing playing"
+        PAD_LEFT=$(( (COLS - ${#PLAIN}) / 2 ))
+        [ "$PAD_LEFT" -lt 0 ] && PAD_LEFT=0
+        printf "\e[H\e[2J%*s%s%s%s" "$PAD_LEFT" "" "$MUT" "$PLAIN" "$RST"
         return
     fi
 
     TITLE=$(playerctl metadata xesam:title 2>/dev/null)
     ARTIST=$(playerctl metadata xesam:artist 2>/dev/null)
 
+    MAX_META=$(( COLS - 26 ))
+    [ "$MAX_META" -lt 16 ] && MAX_META=16
+
     if [ -n "$ARTIST" ] && [[ "$TITLE" != *"$ARTIST"* ]]; then
-        META=$(printf "%s — %s" "$TITLE" "$ARTIST" | cut -c1-46)
+        META=$(printf "%s — %s" "$TITLE" "$ARTIST" | cut -c1-"$MAX_META")
     else
-        META=$(printf "%s" "$TITLE" | cut -c1-46)
+        META=$(printf "%s" "$TITLE" | cut -c1-"$MAX_META")
     fi
 
-    printf "\r\e[2K%s󰒮   %s%s%s   󰒭   %s│   %s%s%s" \
-        "$PRI" "$TER" "$ICON" "$PRI" "$MUT" "$TXT" "$META" "$RST"
+    # Visible display width: "󰒮   󰏤   󰒭   │   " (17 cols) + META length
+    VIS_LEN=$(( 17 + ${#META} ))
+    PAD_LEFT=$(( (COLS - VIS_LEN) / 2 ))
+    [ "$PAD_LEFT" -lt 0 ] && PAD_LEFT=0
+
+    printf "\e[H\e[2J%*s%s󰒮   %s%s%s   󰒭   %s│   %s%s%s" \
+        "$PAD_LEFT" "" "$PRI" "$TER" "$ICON" "$PRI" "$MUT" "$TXT" "$META" "$RST"
 }
 
 while true; do
@@ -56,11 +70,12 @@ while true; do
                     rest="${mouse#*;}"
                     col="${rest%%;*}"
                     if [ "$btn" = "0" ] && [ -n "$col" ]; then
-                        if [ "$col" -le 3 ]; then
+                        rel=$(( col - PAD_LEFT ))
+                        if [ "$rel" -ge 0 ] && [ "$rel" -le 3 ]; then
                             playerctl previous 2>/dev/null
-                        elif [ "$col" -le 7 ]; then
+                        elif [ "$rel" -ge 4 ] && [ "$rel" -le 7 ]; then
                             playerctl play-pause 2>/dev/null
-                        elif [ "$col" -le 11 ]; then
+                        elif [ "$rel" -ge 8 ] && [ "$rel" -le 11 ]; then
                             playerctl next 2>/dev/null
                         fi
                     fi
